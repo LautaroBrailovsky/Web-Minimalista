@@ -44,6 +44,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - uses: docker/setup-qemu-action@v4 # emula arm64 para construir multi-arquitectura
+
       - uses: docker/setup-buildx-action@v4
 
       - name: Login en Docker Hub
@@ -56,6 +58,7 @@ jobs:
         uses: docker/build-push-action@v7
         with:
           push: true
+          platforms: linux/amd64,linux/arm64
           build-args: VERSION=${{ needs.release.outputs.version }}
           tags: |
             ${{ vars.DOCKERHUB_USERNAME }}/web-minimalista:${{ needs.release.outputs.version }}
